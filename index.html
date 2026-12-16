@@ -80,6 +80,8 @@ tr:last-child td{border-bottom:0}
   var loc=q.get('loc')||'';
   var name=q.get('name')||'';
   var base='https://app.mastery.tax';
+  try{var ref=document.referrer?new URL(document.referrer).origin:'';if(/^https:\/\/[a-z0-9.-]+$/i.test(ref)&&!/dashboard\.mastery\.tax/.test(ref))base=ref;}catch(e){}
+  if(q.get('host'))base='https://'+q.get('host').replace(/[^a-z0-9.-]/gi,'');
   var L=function(p){return loc?base+'/v2/location/'+loc+p:base+'/accounts';};
   var I={
     users:'<path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M22 19v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
