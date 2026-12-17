@@ -80,7 +80,7 @@ tr:last-child td{border-bottom:0}
   /* Each account always gets its own view, whichever Home link opened the page */
   var VIEW_BY_ACCOUNT={'LHiFikc7doeiLeBsG6qh':'network','xGHG3l0R0IHMVKaivMxd':'office'};
   var view=(VIEW_BY_ACCOUNT[loc]||q.get('view')||'office').toLowerCase();
-  if(view==='network'){location.replace('https://mastery-os-dashboard.vibepreview.app/network');return;}
+  if(view==='network'||view==='office'){location.replace('https://mastery-os-dashboard.vibepreview.app/'+view);return;}
   var name=q.get('name')||'';
   var base='https://app.mastery.tax';
   try{var ref=document.referrer?new URL(document.referrer).origin:'';if(/^https:\/\/[a-z0-9.-]+$/i.test(ref)&&!/dashboard\.mastery\.tax/.test(ref))base=ref;}catch(e){}
